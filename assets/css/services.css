@@ -1,0 +1,86 @@
+.service .cover-image{overflow:hidden}
+.account .cover-image .launch-photo{object-position:50% 87%}
+.service .product #chon-nguong{background:transparent}
+.service .product #chon-nguong .btn{width:100%}
+.service .cover #dich-vu a span{display:inline;color:inherit;font:inherit}
+.service .cover #dich-vu a[aria-current]{box-shadow:none}
+.service .cover #dich-vu a[aria-current]:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:white}
+.service .cover-story{padding-block:clamp(48px,4.6vw,90px)}
+.service-name{display:flex;gap:12px;align-items:center;font-weight:500;font-size:16px;line-height:1.4;margin:0 0 18px;color:#f3f7ff}
+.service-name:before{content:"";width:30px;height:2px;background:#8ab4f8}
+.service .cover h1{font-size:clamp(36px,4.4vw,74px);line-height:1.11}
+.service .cover #tldr{margin:18px 0 24px}
+.service .cover .actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.service .cover .btn{padding:13px 20px;font-size:16px;min-height:48px;border-radius:6px;background:white;color:#0b57d0;border:1px solid white}
+.service .cover .btn--outline{color:white;background:#101b2238;border-color:#ffffff9e}
+.service .cover .btn:hover{background:#e8f0fe;color:#0842a0}
+.service .cover .terms,.service .cover .terms svg{color:#e5edf8;font-size:14px;font-weight:400}
+.service .cover .terms{margin:18px 0 0}
+.service .catalog a{text-decoration:none}
+.service #dich-vu a[aria-current]{border-color:white}
+.service #dich-vu a[aria-current]:after{content:"↓"}
+.service :is(#tinh-trang,#chon-nguong,#ho-so-mau,#bao-gia){scroll-margin-top:calc(var(--header-h) + 20px)}
+.service .product,.service-tool{display:block;width:100%;max-width:none;background:#f5f8fc;padding:42px 0}
+.service .product .details{display:grid;grid-template-columns:1fr 1.3fr;gap:8%;padding:0;margin:0 auto;background:none;overflow:visible}
+.product .details h2,.product .details legend{font-weight:500;letter-spacing:-.025em;font-size:24px;line-height:1.3;margin:0 0 20px}
+.product .details dl{margin:0 0 14px;padding:10px 0}
+.product .details dd{font-weight:530}
+.product .details button{border-radius:6px;font-size:16px;min-height:48px}
+.service-tool #estimate{display:grid;grid-template-columns:1fr 1.5fr 1fr auto;gap:4%;width:100%;background:none;border:0;align-items:center;overflow:visible}
+#estimate .balance,#estimate .fee{display:grid;gap:3px;padding:0;background:none;border:0}
+#estimate .estimate-body{display:contents}
+#estimate .balance div,#estimate .fee span{font-size:15px;color:#444746;font-weight:420}
+#estimate .balance strong,#estimate .fee strong{font-size:clamp(21px,2vw,32px);font-weight:520}
+#estimate .estimate-body a{margin:0;font-weight:520;font-size:15px}
+#estimate .presets button[aria-pressed=true]{background:#e7f0ff;color:#0842a0;border-color:#1a73e8}
+.service .section-head{max-width:800px;margin:0 0 32px;text-align:left}
+.service .section-head h2{font-size:clamp(28px,2.7vw,42px)}
+.service .section-head .lead{margin-left:0}
+.service .route-link{float:right;padding:8px 0}
+.service :is(.work-list,#bao-gia){background:white}
+.service :is(.work-list,#bao-gia) .card{border:0;border-top:1px solid #cbd4de;border-radius:0;padding:24px 8px 24px 0;box-shadow:none}
+.service .cta-band{background:#101b22;border-radius:8px}
+.service #ho-so-mau{padding-top:46px;background:#f5f8fc}
+@media(max-width:1000px){
+ .service-tool #estimate{grid-template-columns:1fr 1.45fr;gap:20px}
+ .service .cover .btn{font-size:14px;padding:12px}
+ .service .product .details{gap:4%}
+}
+@media(max-width:740px){
+ .service .cover-story{padding:clamp(180px,48vw,250px) 0 22px}
+ .service .cover h1{font-size:clamp(25px,7.8vw,44px)}
+ .service .service-name{font-size:14px;margin-bottom:12px;gap:8px}
+ .service .service-name:before{width:18px}
+ .service .cover #tldr{margin:14px 0 18px;font-size:16px}
+ .service .cover .actions{gap:8px}
+ .service .cover .btn{flex:auto;padding:11px 8px;font-size:14px;gap:6px;min-height:44px}
+ .service .cover .terms{font-size:13px;margin-top:12px}
+ .service .cover #dich-vu{display:flex;gap:16px;padding-bottom:0;border-top:1px solid #ffffff52}
+ .service .cover #dich-vu a{font-size:14px;flex:1;display:block;padding:13px 0 16px;border:0;line-height:1.35}
+ .service .cover #dich-vu a span,.service .cover #dich-vu a:after,.service .cover #dich-vu small{display:none}
+ .service .product .details{grid-template-columns:100%;gap:30px}
+ .service .product,.service-tool{padding:28px 0}
+ .service .product .details form{grid-row:1}
+ .service-tool #estimate{grid-template-columns:1fr 1fr;gap:16px 8px}
+ #estimate .presets{grid-column:1/-1;grid-row:2}
+ #estimate .estimate-body a{grid-column:1/-1}
+ #estimate .fee span,#estimate .balance div{font-size:13px}
+ .service .route-link{float:none;display:inline-block;margin-bottom:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes focus-photo{from{transform:scale(1.045)}to{transform:none}}
+ @keyframes rise-copy{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .service .cover-story{animation:none}
+ .service .cover-image img{animation:focus-photo 1.25s cubic-bezier(.2,.65,.22,1) both}
+ .service .cover-story>*{animation:rise-copy .58s cubic-bezier(.16,.8,.32,1) backwards}
+ .service .cover-story h1{animation-delay:60ms}
+ .service .cover #tldr{animation-delay:115ms}
+ .service .cover .actions,.service .cover .terms{animation-delay:175ms}
+ .service .actions .btn,.service .choices span,.service .presets button{transition:background-color .22s,color .22s,border-color .22s,transform .22s}
+ .service .actions .btn:active,.service .presets button:active{transform:scale(.975)}
+ .service details[open] > :not(summary){animation:rise-copy .3s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .service *,.service *:before,.service *:after{animation:none!important;transition:none!important}
+}
