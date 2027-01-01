@@ -124,3 +124,56 @@ body .estimate .photo-open,body .estimate .photo-open:hover{color:#202124}
  .product .poster,.opening .route-scene{border-radius:50px 22px}
  .product .details{padding:14px}
 }
+/* Shared navigation and page furniture */
+.header .nav a,.header .nav a[aria-current],.header .nav a:hover{background:none;border-radius:0;position:relative}
+.header .nav a[aria-current]::after,.header .nav a:hover::after{content:"";position:absolute;bottom:0;left:15px;right:15px;height:2px;background:#1a73e8}
+body .btn,.header .btn,body .photo-open,body .choices span,body .presets button{border-radius:7px}
+body .photo-open,.estimate .photo-open{padding:10px;font-size:0;gap:0}
+body :is(.opening .route-scene,.product .poster,.estimate,.details,.card,.profile,.contents,.calc2,.form){border-radius:10px}
+body .product .details,body .estimate{background:#f6f8fa}
+body :is(.pitch,.intro,.legal-intro,.missing) h1 span{color:inherit}
+body .pitch .location,.product .country{padding:0;background:none;color:#0b57d0}
+.cover{position:relative;isolation:isolate;background:#101b22;color:white}
+.cover-image,.cover-image::after,.cover-image .launch-photo{position:absolute;inset:0;width:100%;height:100%}
+.cover-image .launch-photo{z-index:0;object-position:center 35%;object-fit:cover}
+.cover-image::after{content:"";background:linear-gradient(90deg,rgba(8,19,28,.88),rgba(9,22,34,.69) 36%,transparent 79%),linear-gradient(0deg,#051522f5,transparent 43%)}
+.cover .container{position:relative}
+
+.cover .photo-open{right:22px;top:22px;background:#0a172956;color:white;border:1px solid #ffffff65}
+.cover-story{padding:clamp(72px,7.2vw,145px) 0}
+.cover h1{margin:0;color:white;font-weight:480;font-size:clamp(35px,4.8vw,78px);line-height:1.09;letter-spacing:-.042em}
+.cover #tldr{font-size:clamp(17px,1.32vw,21px);line-height:1.55;margin:24px 0 30px;max-width:min(45%,510px);color:#f2f5fa}
+.cover-link{display:inline-flex;align-items:center;gap:22px;background:white;border-radius:6px;padding:13px 21px;font-weight:540;color:#0b57d0}
+.cover-link svg{transform:rotate(90deg);width:18px}
+.cover-link:hover{background:#e8f0fe;text-decoration:none}
+.cover #dich-vu{background:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:0}
+.cover #dich-vu a{display:block;border:0;border-top:1px solid #ffffff9c;padding:22px 30px 32px 0;color:white;background:none;position:relative;border-radius:0;box-shadow:none;font-size:clamp(20px,1.85vw,29px);font-weight:460;letter-spacing:-.02em;line-height:1.25;transform:none}
+.cover .catalog a small{display:block;font-size:15px;font-weight:400;color:#e4ecf6;letter-spacing:0;margin-bottom:5px}
+.cover .catalog a:after{content:"↗";position:absolute;right:0;top:36%;font-size:24px;transition:transform .25s}
+.cover .catalog a:hover:after{transform:translate(3px,-3px)}
+.cover #dich-vu a:hover{border-color:white}
+#chon-nguong{scroll-margin-top:var(--header-h);background:#f5f8fc}
+#chon-nguong .picker{max-width:none;display:grid;grid-template-columns:1fr 2.1fr auto;gap:4%;padding:38px 0;box-shadow:none;border:0;background:none;align-items:center}
+#chon-nguong .btn{margin:0;width:auto;padding:0 20px;min-height:48px}
+#chon-nguong .choices input:checked+span{background:#e7f0ff;color:#0842a0;border-color:#1a73e8}
+@media(max-width:1000px){
+ #chon-nguong .picker{grid-template-columns:1fr 2fr;gap:16px}
+ #chon-nguong .btn{grid-column:2}
+ .cover #dich-vu{gap:2%}
+ .cover .catalog a small{font-size:13px}
+}
+@media(max-width:740px){
+ .cover-image .launch-photo{height:clamp(265px,70vw,360px);object-position:65% 30%}
+ .cover-image:after{background:linear-gradient(transparent 28%,#101b22 98%);height:clamp(265px,70vw,360px)}
+ .cover-story{padding:clamp(186px,50vw,260px) 0 28px}
+ .cover h1{font-size:clamp(29px,8.8vw,51px)}
+ .cover #tldr{max-width:540px;font-size:16px;line-height:1.5;margin:16px 0 20px}
+ .cover #dich-vu{display:block;padding-bottom:12px}
+ .cover #dich-vu a{display:flex;flex-direction:column-reverse;gap:3px;padding:13px 28px 13px 0;font-size:19px;border-color:#ffffff45}
+ .cover .catalog a small{margin:0;color:#bfcddb;font-size:14px}
+ .cover .catalog a:after{top:26%}
+ #chon-nguong .picker{grid-template-columns:1fr;padding:24px 0}
+ #chon-nguong .btn{grid-column:auto}
+ #chon-nguong fieldset{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){.cover-story{animation:story-in .45s ease-out}}
