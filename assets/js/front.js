@@ -6,9 +6,11 @@
   window.addEventListener('hashchange', redirectMap);
   const request = new URLSearchParams(location.search).get('map');
   const note = document.querySelector('#fMsg');
-  const mapNote = request === 'tao-moi' ? 'Tôi muốn nhận báo giá tạo hồ sơ Google Map mới.'
+  const inquiry = new URLSearchParams(location.search).get('account') === 'white'
+    ? 'Tôi muốn hỏi giá tài khoản trắng Google Ads mới (tài khoản cứng).'
+    : request === 'tao-moi' ? 'Tôi muốn nhận báo giá tạo hồ sơ Google Map mới.'
     : request === 'toi-uu' ? 'Tôi muốn nhận báo giá tối ưu hồ sơ Google Map đã có.' : '';
-  if (!note.value && mapNote) note.value = mapNote;
+  if (!note.value && inquiry) note.value = inquiry;
   const picker = document.querySelector('.picker');
   const output = document.querySelector('#chosen');
   const threshold = document.querySelector('#fThreshold');
@@ -25,8 +27,9 @@
     event.preventDefault();
     threshold.value = picker.elements.nguong.value;
     const dest = new URL(location.href);
-    if (mapNote && note.value === mapNote) note.value = '';
+    if (inquiry && note.value === inquiry) note.value = '';
     dest.searchParams.delete('map');
+    dest.searchParams.delete('account');
     dest.searchParams.set('nguong', threshold.value);
     dest.hash = 'lien-he';
     history.replaceState(null, '', dest);
