@@ -30,14 +30,32 @@
   }
 })();
 
-const walk = document.querySelector('#walk');
-if (walk && walk.beginElement && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const marker = walk.parentElement;
-  const route = document.querySelector('#walk-route');
-  const startWalk = () => {
-    marker.classList.add('moving');
-    walk.beginElement();
-  };
-  walk.addEventListener('endEvent', () => marker.classList.remove('moving'));
-  route.addEventListener('animationstart', startWalk, {once:true});
-}
+
+(() => {
+  const triggers = document.querySelectorAll('.photo-open');
+  if (!triggers.length || !window.HTMLDialogElement) return;
+  const viewer = document.createElement('dialog');
+  viewer.className = 'photo-view';
+  viewer.setAttribute('aria-label','Ảnh chụp minh họa');
+  viewer.innerHTML = '<header>Ảnh chụp minh họa<button type="button" autofocus>Đóng ×</button></header><img alt=""><footer><a target="_blank" rel="noopener noreferrer">Ảnh gốc</a><a target="_blank" rel="noopener noreferrer">Mở ảnh 2.000 px</a></footer>';
+  document.body.append(viewer);
+  const image = viewer.querySelector('img');
+  const [credit, full] = viewer.querySelectorAll('a');
+  viewer.querySelector('button').onclick = () => viewer.close();
+  viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+  triggers.forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    const open = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      image.src = full.href = link.href;
+      image.alt = link.previousElementSibling.alt;
+      credit.textContent = link.dataset.credit + ' · Unsplash ↗';
+      credit.href = link.dataset.source;
+      viewer.showModal();
+    };
+    link.addEventListener('click',open);
+    link.previousElementSibling.addEventListener('click',open);
+    link.previousElementSibling.style.cursor = 'zoom-in';
+  });
+})();
