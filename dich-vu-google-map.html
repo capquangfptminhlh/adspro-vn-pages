@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="/adspro-vn-pages/assets/css/google-map.css">
   <script defer src="/adspro-vn-pages/assets/js/main.js?v=4"></script>
   <script defer src="/adspro-vn-pages/assets/js/google-map.js"></script>
+  <link rel="stylesheet" href="/adspro-vn-pages/assets/css/story.css">
+  <script defer src="/adspro-vn-pages/assets/js/story.js"></script>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
@@ -80,7 +82,15 @@
     </div>
     <p class="terms"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Bạn giữ quyền sở hữu hồ sơ doanh nghiệp</p>
    </div>
-   <img class="map-cover" fetchpriority="high" width="1536" height="1024" src="/adspro-vn-pages/assets/img/google-map-vn.webp" alt="Minh họa khách xem chỉ đường trên điện thoại trước quán cà phê mái xanh">
+   <div class="route-scene"><img class="map-cover" fetchpriority="high" width="1536" height="1024" src="/adspro-vn-pages/assets/img/google-map-vn.webp" alt="Minh họa khách xem chỉ đường trên điện thoại trước quán cà phê mái xanh">
+     <svg class="story-path" viewBox="0 0 1536 1024" aria-hidden="true">
+       <path id="walk-route" pathLength="1" stroke="#0241de" fill="none" stroke-width="11" stroke-linecap="round" d="M415 650 444 558 Q448 546 460 550 L515 565 Q530 569 535 551 L561 477 Q567 455 545 449 L497 433 Q480 429 486 411 L508 348 Q511 337 523 344 L582 361 Q591 365 598 349 L602 335"/>
+       <circle class="traveler" r="19" fill="#145aea" stroke="white" stroke-width="7">
+         <animateMotion id="walk" begin="indefinite" dur="1.75s" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1" keyPoints="0;1" fill="freeze"><mpath href="#walk-route"/></animateMotion>
+       </circle>
+       <circle class="arrival" cx="602" cy="292" r="50" stroke="#ff3939" stroke-width="7" fill="none"/>
+     </svg>
+   </div>
   </div>
  </section>
  <section class="section section--alt" id="ho-so-mau" aria-labelledby="gm-title">
