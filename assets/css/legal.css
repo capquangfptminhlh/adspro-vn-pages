@@ -1,0 +1,64 @@
+.legal-intro,.doc-tabs,.doc-layout{max-width:1120px}
+.legal-intro,.trail,.doc-tabs,.doc-tabs a,.doc-icon{display:flex;align-items:center}
+.legal-intro{justify-content:space-between;padding:46px 0 36px;gap:30px}
+.trail{gap:12px;font-size:14px;font-weight:600;color:var(--text-2)}
+.trail span{color:#9faec5}
+.legal-intro h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.045em;margin:18px 0 12px;text-wrap:balance}
+.legal-intro h1 span{color:var(--blue)}
+.legal-intro p{font-size:17px;color:var(--text-2);margin:0;max-width:720px}
+.doc-icon{flex:none;width:112px;height:112px;justify-content:center;border-radius:30px;background:linear-gradient(135deg,#0b39b7,#277cff);box-shadow:0 14px 38px #145aea2b;transform:rotate(7deg);margin-right:38px}
+.doc-icon .icon{width:62px;height:62px;stroke-width:1.45;color:white}
+.doc-tabs{gap:30px}
+.doc-tabs a{gap:9px;color:var(--text-2);font-size:15px;font-weight:700;padding:14px 2px;border-bottom:3px solid transparent;text-decoration:none}
+.doc-tabs a[aria-current],.doc-tabs a:hover{color:var(--blue);border-color:currentColor}
+.reading{background:var(--bg);border-top:1px solid var(--border);padding:36px 0 72px}
+.doc-layout{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start;gap:30px}
+.contents,.prose{border:1px solid #dfe7f4;border-radius:18px;background:white;box-shadow:0 5px 20px #15356c05}
+.contents{position:sticky;top:calc(var(--header-h) + 20px);padding:14px;max-height:calc(100dvh - var(--header-h) - 40px);overflow:auto;scrollbar-width:thin}
+.contents h2{font-size:19px;padding:9px 12px 15px;margin:0}
+.contents button{display:none}
+#doc-links a{display:flex;align-items:baseline;gap:10px;border-radius:9px;padding:9px 11px;font-size:14px;line-height:1.48;color:var(--text-2);font-weight:550;text-decoration:none}
+#doc-links a span{color:#677a99;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#doc-links a:hover,#doc-links a[aria-current]{color:var(--blue-2);background:#edf4ff}
+#doc-links a[aria-current] span{color:inherit}
+.prose{width:100%;padding:clamp(24px,3vw,42px);overflow-wrap:anywhere;line-height:1.82}
+.prose .updated{padding:16px 18px;margin:0 0 28px;border:0;border-radius:12px;background:var(--bg);font-size:14px;line-height:1.7;color:var(--text-2)}
+.updated time,.prose li::marker{color:var(--blue);font-weight:700}
+.prose h2{font-size:clamp(21px,2vw,25px);letter-spacing:-.028em;line-height:1.35;margin:0 0 14px}
+.prose h2~h2{margin-top:28px;padding-top:28px;border-top:1px solid var(--border)}
+.prose strong{color:var(--text)}
+.prose li+li{margin-top:8px}
+.prose a{font-weight:600}
+.prose table{width:100%;margin:18px 0}
+.prose table th{background:#edf4ff;color:#1446a8}
+.prose table td{color:var(--text-2);vertical-align:top}
+@media(max-width:960px){
+ .doc-layout{grid-template-columns:100%;gap:16px}
+ .contents,.prose{max-width:760px;margin:auto;width:100%}
+ .contents{position:static;max-height:none;padding:6px}
+ .contents h2{display:none}
+ .contents button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:0;background:white;color:var(--blue);font-weight:700}
+ .contents button:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ .contents button[aria-expanded=true]:after{transform:rotate(225deg)}
+ .contents button[aria-expanded=false]+#doc-links{display:none}
+ .doc-icon{display:none}
+ .reading{padding:22px 0 40px}
+}
+@media(max-width:600px){
+ .legal-intro{padding:28px 0 20px}
+ .trail{font-size:13px}
+ .legal-intro p,.prose{font-size:15px}
+ .doc-tabs{gap:12px;justify-content:space-between}
+ .doc-tabs a{font-size:clamp(12px,3.5vw,14px);gap:5px;padding:12px 0}
+ .doc-tabs svg{display:none}
+ .prose{padding:18px}
+ .prose .updated{font-size:13px;padding:13px}
+ .prose table,.prose tbody,.prose tr,.prose td{display:block}
+ .prose thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .prose tr{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px}
+ .prose table td{border:0;padding:9px 12px;font-size:14px}
+ .prose td:first-child{background:#edf4ff;color:#1446a8;font-weight:700}
+ .prose td:nth-child(2)::before{content:"Ví dụ · ";font-weight:700}
+ .prose td:last-child::before{content:"Bắt buộc · ";font-weight:700}
+}
+@media print{.contents,.doc-tabs,.doc-icon,.trail{display:none}.doc-layout{display:block}.prose{border:none;box-shadow:none;padding:0}}

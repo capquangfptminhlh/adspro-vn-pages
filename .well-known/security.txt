@@ -1,0 +1,6 @@
+# Chính sách tiết lộ lỗ hổng bảo mật (RFC 9116)
+Contact: https://capquangfptminhlh.github.io/adspro-vn-pages/#lien-he
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: vi, en
+Canonical: https://capquangfptminhlh.github.io/adspro-vn-pages/.well-known/security.txt
+Policy: https://capquangfptminhlh.github.io/adspro-vn-pages/chinh-sach-bao-mat.html

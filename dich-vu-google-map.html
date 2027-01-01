@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Tạo và tối ưu Google Map cho doanh nghiệp | AdsPro VN</title>
+  <meta name="description" content="Tạo mới hoặc tối ưu hồ sơ Google Map. Cập nhật địa chỉ, giờ mở cửa, hình ảnh và theo dõi lượt gọi, chỉ đường. Báo giá theo số địa điểm.">
+  <link rel="icon" href="/adspro-vn-pages/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/adspro-vn-pages/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/adspro-vn-pages/assets/css/home.css">
+  <link rel="stylesheet" href="/adspro-vn-pages/assets/css/google-map.css">
+  <script defer src="/adspro-vn-pages/assets/js/main.js?v=4"></script>
+  <script defer src="/adspro-vn-pages/assets/js/google-map.js"></script>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3fe0"/><stop offset="1" stop-color="#1d3fe0"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#logo-grad)"/><path d="M13 33 24 13l11 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 26.5h11" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9 15v-3.5h6M12.8 9l2.4 2.5-2.4 2.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a class="logo" href="/adspro-vn-pages/" aria-label="AdsPro VN – Trang chủ">
+      <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="logo__text">AdsPro VN<span class="logo__sub">Google Ads &amp; Map</span></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Điều hướng chính">
+      <a href="/adspro-vn-pages/">Trang chủ</a>
+      <a href="/adspro-vn-pages/nguong-tra-sau.html">Mua tài khoản trả sau</a>
+      <a href="/adspro-vn-pages/#dich-vu">Dịch vụ</a>
+      <a href="/adspro-vn-pages/dich-vu-google-map.html" aria-current="page">Google Map</a>
+      <a href="#bao-gia">Bảng phí</a>
+      <a href="#faq">Hỏi đáp</a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--primary" href="#bao-gia">Nhận tư vấn</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Mở menu">
+        <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+ <section class="opening" aria-labelledby="hero-title">
+  <div class="container opening-grid">
+   <div class="pitch">
+    <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Google Business Profile</p>
+    <h1 id="hero-title">Tạo và tối ưu hồ sơ<br><span>Google Map</span></h1>
+    <p id="tldr">Giúp khách tìm đúng cửa hàng, xem giờ mở cửa và gọi cho bạn ngay trên bản đồ. Chúng tôi hỗ trợ cả địa điểm mới và hồ sơ đã có.</p>
+    <div class="actions">
+     <a class="btn btn--primary" href="#bao-gia">Nhận báo giá <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     <a class="btn btn--outline" href="#ho-so-mau">Xem hồ sơ mẫu</a>
+    </div>
+    <p class="terms"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Bạn giữ quyền sở hữu hồ sơ doanh nghiệp</p>
+   </div>
+   <img class="map-cover" fetchpriority="high" width="1536" height="1024" src="/adspro-vn-pages/assets/img/google-map-vn.webp" alt="Minh họa khách xem chỉ đường trên điện thoại trước quán cà phê mái xanh">
+  </div>
+ </section>
+ <section class="section section--alt" id="ho-so-mau" aria-labelledby="gm-title">
+  <div class="container sample-grid">
+   <div class="gmap__stick">
+        <div class="profile" id="profile" aria-hidden="true">
+          <div class="profile__photo"><img loading="lazy" src="/adspro-vn-pages/assets/img/quan-ca-phe.webp" width="1672" height="941" alt="Mặt tiền quán cà phê minh họa"></div>
+          <div class="profile__part" data-part="ads"><span class="profile__ad">Được tài trợ</span></div>
+          <div class="profile__part" data-part="tim"><b class="profile__name">Quán cà phê</b><span>Cách bạn 600 m, Quận 7</span></div>
+          <div class="profile__part profile__btns" data-part="goi">
+            <span><svg class="icon"><use href="#i-phone"/></svg>Gọi</span><span><svg class="icon"><use href="#i-route"/></svg>Chỉ đường</span><span><svg class="icon"><use href="#i-globe"/></svg>Website</span>
+          </div>
+          <div class="profile__part" data-part="dung"><span class="profile__row"><em>Đang mở cửa</em>đóng lúc 20:00</span><span class="profile__row">Chủ nhật: 08:00 – 18:00</span></div>
+          <div class="profile__part" data-part="tin"><span class="profile__row">Đánh giá của khách</span><i class="bar"></i><i class="bar bar--s"></i><span class="profile__reply">Chủ cửa hàng đã trả lời<i class="bar"></i></span></div>
+          <div class="profile__part" data-part="so"><span class="profile__row">Lượt gọi và chỉ đường theo ngày</span><span class="profile__chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <p class="gmap__cap">Hồ sơ mẫu · Dữ liệu minh họa</p>
+      </div>
+
+      
+   <div class="sample-info">
+    <p class="eyebrow">Hồ sơ doanh nghiệp</p>
+    <h2 id="gm-title">Khách thấy gì trên Google Map?</h2>
+    <div class="faq"><details data-area="tim" name="features" open><summary><h3>Địa chỉ và vị trí trên bản đồ</h3></summary><div class="faq__body"><p>Kiểm tra tên doanh nghiệp, danh mục, địa chỉ và vị trí ghim để khách tìm đúng cửa hàng.</p></div></details>
+<details data-area="goi" name="features" ><summary><h3>Cuộc gọi và chỉ đường</h3></summary><div class="faq__body"><p>Kiểm tra số điện thoại, liên kết website và đường đi đến cửa hàng từ góc nhìn của khách.</p></div></details>
+<details data-area="dung" name="features" ><summary><h3>Giờ mở cửa và hình ảnh</h3></summary><div class="faq__body"><p>Cập nhật lịch làm việc, giờ ngày lễ và ảnh thật của mặt tiền để khách nhận ra địa điểm khi đến.</p></div></details>
+<details data-area="tin" name="features" ><summary><h3>Đánh giá của khách hàng</h3></summary><div class="faq__body"><p>Soạn phản hồi cho đánh giá thật và ghi nhận những vấn đề khách thường gặp.</p></div></details>
+<details data-area="so" name="features" ><summary><h3>Báo cáo hiệu quả</h3></summary><div class="faq__body"><p>Theo dõi lượt gọi, yêu cầu chỉ đường và lượt nhấp vào website để bạn biết khách tương tác với hồ sơ như thế nào.</p></div></details>
+<details data-area="ads" name="features" ><summary><h3>Quảng cáo theo khu vực</h3></summary><div class="faq__body"><p>Nếu bạn chạy Google Ads, chúng tôi kiểm tra liên kết với hồ sơ để hỗ trợ quảng cáo theo địa điểm. Chi phí quảng cáo tính riêng.</p></div></details>
+</div>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="bao-gia" aria-labelledby="quote-title">
+  <div class="container">
+   <div class="section-head">
+    <p class="eyebrow">Báo giá Google Map</p>
+    <h2 id="quote-title">Bạn cần hỗ trợ hồ sơ nào?</h2>
+    <p class="lead">Phí phụ thuộc vào số địa điểm, khu vực phục vụ và tình trạng hồ sơ. Bạn nhận báo giá bằng văn bản trước khi triển khai.</p>
+   </div>
+   <div class="grid grid-2">
+    <article class="card"><h3>Tạo hồ sơ mới</h3><p>Chuẩn bị tên, địa chỉ, số điện thoại và ảnh thật của cửa hàng. Chúng tôi hỗ trợ thiết lập hồ sơ và hướng dẫn bạn xác minh.</p>
+    <a class="btn btn--primary" href="/adspro-vn-pages/?map=tao-moi#lien-he">Báo giá tạo mới <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    <article class="card"><h3>Tối ưu hồ sơ đã có</h3><p>Gửi đường dẫn Google Maps hiện tại. Chúng tôi rà soát thông tin, hình ảnh và vị trí ghim rồi đề xuất từng thay đổi để bạn duyệt.</p>
+    <a class="btn btn--outline" href="/adspro-vn-pages/?map=toi-uu#lien-he">Báo giá tối ưu <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+   </div>
+  </div>
+ </section>
+ <section id="faq" class="section section--alt" aria-labelledby="faq-title"><div class="container">
+  <div class="section-head"><h2 id="faq-title">Câu hỏi thường gặp</h2></div>
+  <div class="faq">
+   <details><summary><h3>Tôi có phải cung cấp mật khẩu không?</h3></summary><div class="faq__body"><p>Không. Bạn mời chuyên viên quản lý qua email và có thể thu hồi quyền truy cập bất cứ lúc nào.</p></div></details>
+   <details><summary><h3>Phí quản lý Google Ads 5% có áp dụng cho Google Map không?</h3></summary><div class="faq__body"><p>Dịch vụ hồ sơ Google Map có báo giá riêng. Phí 5% chỉ áp dụng cho phần quản lý chiến dịch quảng cáo Google Ads.</p></div></details>
+   <details><summary><h3>AdsPro VN có cam kết thứ hạng không?</h3></summary><div class="faq__body"><p>Chúng tôi không cam kết thứ hạng, không mua đánh giá và không tạo địa điểm ảo. Bạn có thể theo dõi hiệu quả qua lượt gọi, chỉ đường và truy cập website.</p></div></details>
+  </div>
+ </div></section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="/adspro-vn-pages/" aria-label="AdsPro VN – Trang chủ">
+          <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="logo__text">AdsPro VN<span class="logo__sub">Quản lý Google Ads</span></span>
+        </a>
+        <p class="footer__about">Quản lý và tối ưu Google Ads, tạo và tối ưu Google Map cho doanh nghiệp Việt Nam. Tài khoản và hồ sơ đứng tên khách hàng.</p>
+      </div>
+      <div>
+        <h4>Dịch vụ</h4>
+        <ul>
+          <li><a href="/adspro-vn-pages/nguong-tra-sau.html">Bán tài khoản Google Ads trả sau</a></li>
+          <li><a href="/adspro-vn-pages/dich-vu-quan-ly-chien-dich.html">Quản lý Google Ads</a></li>
+          <li><a href="/adspro-vn-pages/dich-vu-google-map.html">Tạo và tối ưu Google Map</a></li>
+          <li><a href="/adspro-vn-pages/#bang-gia">Phí dịch vụ</a></li>
+          <li><a href="/adspro-vn-pages/#quy-trinh">Quy trình làm việc</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="/adspro-vn-pages/#faq">Câu hỏi thường gặp</a></li>
+          <li><a href="/adspro-vn-pages/#bao-mat">Cam kết tài khoản</a></li>
+          <li><a href="/adspro-vn-pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a></li>
+          <li><a href="/adspro-vn-pages/dieu-khoan-dich-vu.html">Điều khoản dịch vụ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <address>
+          <a href="https://zalo.me/0900000000" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> AdsPro VN. Bảo lưu mọi quyền.</span>
+      <span><a href="/adspro-vn-pages/chinh-sach-bao-mat.html">Bảo mật</a> · <a href="/adspro-vn-pages/dieu-khoan-dich-vu.html">Điều khoản</a> · <a href="/adspro-vn-pages/sitemap.xml">Sitemap</a></span>
+    </div>
+    <p class="footer__disclaimer">AdsPro VN là đơn vị cung cấp dịch vụ độc lập, không phải Google và không được Google bảo trợ hay liên kết. Google, Google Ads, Google Map, Google Business Profile là nhãn hiệu của Google LLC. Mọi tài khoản, hồ sơ và nội dung quảng cáo đều phải tuân thủ chính sách của Google.</p>
+  </div>
+</footer>
+
+</body>
+</html>
