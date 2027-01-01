@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <!-- ===== Bảo mật phía trình duyệt (fallback khi host không set header) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="format-detection" content="telephone=yes">
 
@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="/adspro-vn-pages/assets/css/landing.css?v=4">
   <link rel="stylesheet" href="/adspro-vn-pages/assets/css/front.css?v=6">
   <script defer src="/adspro-vn-pages/assets/js/front.js?v=account1"></script>
-  <script src="/adspro-vn-pages/assets/js/main.js?v=4" defer></script>
+  <script src="/adspro-vn-pages/assets/js/main.js?v=contact1" defer></script>
   <script src="/adspro-vn-pages/assets/js/landing.js?v=4" defer></script>
 
   <!-- ===== Dữ liệu có cấu trúc (SEO + AEO + GEO) ===== -->
@@ -439,9 +439,9 @@
         <p class="lead">Chọn ngưỡng nếu bạn muốn mua tài khoản. Với dịch vụ quản lý quảng cáo hoặc Google Map, hãy mô tả nhu cầu trong phần ghi chú.</p>
         <a class="btn btn--primary btn--lg" href="https://zalo.me/0900000000" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
       </div>
-      <div><p><strong>Bản xem trước</strong> · Biểu mẫu chưa nhận yêu cầu.</p><form class="form" id="contactForm" inert action="/adspro-vn-pages/api/contact" method="post" novalidate>
-        <h3>Thông tin liên hệ</h3>
-        <p class="form__intro">Thông tin của bạn chỉ dùng để tư vấn dịch vụ, không chia sẻ cho bên thứ ba.</p>
+      <form class="form" id="contactForm" action="/adspro-vn-pages/#lien-he" data-endpoint="https://script.google.com/macros/s/AKfycbyvRslkaLjO8A2X8gTQrolIvMXUpOgxczEtqpOHidXS-1cFoFgfvHkPL0W0Z8zby-E-0w/exec" method="post" novalidate>
+        <h3>Thông tin liên hệ</h3><noscript>Vui lòng bật JavaScript để gửi yêu cầu.</noscript>
+        <p class="form__intro">AdsPro VN dùng thông tin này để liên hệ tư vấn và báo giá theo yêu cầu của bạn.</p>
 
         <!-- Honeypot chống bot: người dùng thật không thấy, không điền -->
         <div class="hp-field" aria-hidden="true">
@@ -469,7 +469,7 @@
           <div class="field">
             <label for="fBudget">Chi tiêu Google Ads dự kiến / tháng <span class="req" aria-hidden="true">*</span></label>
             <select id="fBudget" name="budget" required>
-              <option value="">Chọn mức chi tiêu</option>
+              <option value="">Chọn mức chi tiêu</option><option value="unknown">Chưa xác định / chỉ cần báo giá</option>
               <option value="0-30">Dưới 30 triệu ₫</option>
               <option value="30-100">30 – 100 triệu ₫</option>
               <option value="100-300">100 – 300 triệu ₫</option>
@@ -507,9 +507,9 @@
 
         <button class="btn btn--primary btn--lg btn--block" type="submit" id="submitBtn" disabled>Gửi yêu cầu <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
-        
+        <p class="form__security"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Yêu cầu được chuyển qua Google Apps Script đến Gmail của AdsPro VN. Vui lòng không gửi mật khẩu hoặc mã OTP.</p>
       </form>
-    </div></div>
+    </div>
   </section>
 
   <!-- ===== Biển hiệu Zalo ===== -->

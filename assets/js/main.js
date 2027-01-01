@@ -190,7 +190,7 @@
 
     var validate = function () {
       var ok = true;
-      var name = clean(form.name.value, 80);
+      var name = clean(form.elements.namedItem('name').value, 80);
       var phone = normalizePhone(form.phone.value);
       var email = clean(form.email.value, 120);
       var budget = form.budget.value;
@@ -206,16 +206,22 @@
 
     // Xóa lỗi khi người dùng sửa
     $$('input, select, textarea', form).forEach(function (el) {
-      el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); });
+      el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); var err = document.getElementById('err' + el.id.slice(1)); if (err) err.textContent = ''; });
     });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       setStatus('', '');
 
-      // Honeypot: bot điền vào trường ẩn -> giả vờ thành công, không gửi
+      if (submitBtn.disabled) return;
       if (form.company_website && form.company_website.value) {
-        setStatus('success', 'Cảm ơn bạn! Chúng tôi sẽ liên hệ sớm.');
+        setStatus('error', 'Không thể xác nhận yêu cầu. Hãy kiểm tra lại chế độ tự động điền.');
+        return;
+      }
+      if (!validate()) {
+        setStatus('error', 'Vui lòng kiểm tra các trường được đánh dấu.');
+        var firstErr = $('[aria-invalid="true"]', form);
+        if (firstErr) firstErr.focus();
         return;
       }
       // Gửi quá nhanh sau khi tải trang -> nghi bot
@@ -227,20 +233,13 @@
       try {
         var last = parseInt(localStorage.getItem(LS_KEY) || '0', 10);
         if (last && Date.now() - last < COOLDOWN_MS) {
-          setStatus('info', 'Bạn vừa gửi yêu cầu. Vui lòng đợi một phút trước khi gửi lại, hoặc nhắn Zalo cho chúng tôi.');
+          setStatus('info', 'Bạn vừa gửi yêu cầu. Vui lòng đợi một phút trước khi gửi lại.');
           return;
         }
       } catch (_) { /* localStorage bị chặn: bỏ qua */ }
 
-      if (!validate()) {
-        setStatus('error', 'Vui lòng kiểm tra các trường được đánh dấu.');
-        var firstErr = $('[aria-invalid="true"]', form);
-        if (firstErr) firstErr.focus();
-        return;
-      }
-
       var payload = {
-        name: clean(form.name.value, 80),
+        name: clean(form.elements.namedItem('name').value, 80),
         phone: normalizePhone(form.phone.value),
         email: clean(form.email.value, 120),
         budget: form.budget.value,
@@ -252,49 +251,89 @@
         page: location.pathname
       };
 
+      var endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        payload.threshold = threshold.value;
+        payload.message = clean(form.message.value, 1000);
+        payload.fillMs = Date.now() - loadedAt;
+      }
       submitBtn.disabled = true;
       setStatus('info', 'Đang gửi yêu cầu...');
 
       var controller = ('AbortController' in window) ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
 
-      fetch(form.getAttribute('action'), {
+      fetch(endpoint || form.getAttribute('action'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        headers: { 'Content-Type': endpoint ? 'text/plain;charset=UTF-8' : 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
         credentials: 'same-origin',
+        referrerPolicy: 'no-referrer',
         signal: controller ? controller.signal : undefined
       }).then(function (res) {
         if (timer) clearTimeout(timer);
         return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
       }).then(function (r) {
-        if (r.ok && r.data && r.data.ok) {
+        if (r.ok && r.data && r.data.ok === true) {
           try { localStorage.setItem(LS_KEY, String(Date.now())); } catch (_) {}
           form.reset();
+          loadedAt = Date.now();
           if (formTs) formTs.value = String(Date.now());
           setStatus('success', 'Đã nhận yêu cầu! Chuyên viên sẽ gọi lại hoặc nhắn Zalo cho bạn.');
-        } else if (r.status === 429) {
-          setStatus('info', 'Bạn gửi quá nhiều yêu cầu. Vui lòng thử lại sau hoặc nhắn Zalo cho chúng tôi.');
+        } else if (r.status === 429 || (r.data && r.data.code === 429)) {
+          setStatus('info', 'Bạn gửi quá nhiều yêu cầu. Vui lòng thử lại sau.');
         } else {
           var msg = (r.data && typeof r.data.error === 'string') ? r.data.error : 'Hệ thống đang bận.';
-          setStatus('error', msg + ' Bạn có thể nhắn Zalo cho chúng tôi.');
+          setStatus('error', msg + ' Vui lòng thử lại sau.');
         }
       }).catch(function () {
         if (timer) clearTimeout(timer);
-        setStatus('error', 'Không gửi được yêu cầu (mất kết nối). Vui lòng nhắn Zalo cho chúng tôi.');
+        setStatus('error', 'Chưa xác nhận được yêu cầu. Thông tin vẫn còn trong biểu mẫu, bạn có thể thử lại sau.');
       }).then(function () {
         submitBtn.disabled = false;
       });
     });
-
-    // Trường hợp gửi form không có JS -> backend redirect về /?sent=1#lien-he
-    try {
-      var params = new URLSearchParams(location.search);
-      if (params.get('sent') === '1') {
-        setStatus('success', 'Đã nhận yêu cầu! Chuyên viên sẽ liên hệ bạn.');
-        if (history.replaceState) history.replaceState(null, '', location.pathname + '#lien-he');
+    if (form.dataset.endpoint) {
+      // A blank POST checks that the Apps Script deployment accepts visitors.
+      // It fails validation before sending email and contains no visitor details.
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'btn btn--outline';
+      retry.textContent = 'Kiểm tra lại kết nối';
+      var checkContact = function () {
+        retry.remove();
+        setStatus('info', 'Đang kiểm tra kết nối…');
+        var probe = new AbortController();
+        var timeout = setTimeout(function () { probe.abort(); }, 12000);
+        fetch(form.dataset.endpoint, {
+          method: 'POST', body: '{}', credentials: 'omit',
+          referrerPolicy: 'no-referrer', signal: probe.signal
+        }).then(function (res) {
+          if (!res.ok) throw new Error();
+          return res.json();
+        }).then(function (data) {
+          if (data.ok !== false || typeof data.error !== 'string') throw new Error();
+          submitBtn.disabled = false;
+          setStatus('', '');
+        }).catch(function () {
+          setStatus('error', 'Chưa kết nối được với hộp thư tư vấn. Vui lòng thử lại sau.');
+          status.after(retry);
+        }).finally(function () { clearTimeout(timeout); });
+      };
+      retry.addEventListener('click', checkContact);
+      var watcher;
+      if ('IntersectionObserver' in window) {
+        watcher = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            watcher.disconnect();
+            checkContact();
+          }
+        }, {rootMargin:'500px'});
+        watcher.observe(form);
+      } else {
+        checkContact();
       }
-    } catch (_) {}
+    }
   }
   /* ---------- 7. Thanh tiến trình đọc và nút về đầu trang ---------- */
   var progress = $('#progress');
